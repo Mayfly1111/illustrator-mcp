@@ -1,0 +1,198 @@
+    // Native paint, typography and new artwork. The stage is recorded in desktop error reports.
+    var stage="";
+    function rgb(hex){
+        var c=new RGBColor();
+        c.red=parseInt(hex.substr(1,2),16);c.green=parseInt(hex.substr(3,2),16);c.blue=parseInt(hex.substr(5,2),16);
+        return c;
+    }
+    function cmyk(values){
+        var c=new CMYKColor();
+        c.cyan=values[0];c.magenta=values[1];c.yellow=values[2];c.black=values[3];
+        return c;
+    }
+    function gradientColor(d,spec){
+        var g=d.gradients.add(),col,stop,i;
+        function setStop(p,v){
+                p.rampPoint=v.at;p.color=rgb(v.color);
+                p.opacity=typeof v.opacity==="number"?v.opacity:100;
+        }
+        try{
+            g.type=spec.type==="radial"?GradientType.RADIAL:GradientType.LINEAR;
+            setStop(g.gradientStops[0],spec.stops[0]);
+            setStop(g.gradientStops[1],spec.stops[spec.stops.length-1]);
+            for(i=1;i<spec.stops.length-1;i++){
+                stop=g.gradientStops.add();
+                setStop(stop,spec.stops[i]);
+            }
+            col=new GradientColor();col.gradient=g;
+            return col;
+        }catch(e){try{g.remove();}catch(ignore){}throw e;}
+    }
+    function swatchColor(d,n){
+        var s=null;
+        try{s=d.swatches.getByName(n);}catch(ignore){}
+        if(!s||String(s.name)!==n)fail("Unknown swatch: "+n);
+        if(s.color.typename==="NoColor")fail("Use a color swatch.");
+        return s.color;
+    }
+    function paints(d,s){
+        var p={};
+        if(s.brush)p.brush=d.brushes.getByName(s.brush);
+        if(s.stroke)p.stroke=rgb(s.stroke);
+        else if(s.strokeSwatch)p.stroke=swatchColor(d,s.strokeSwatch);
+        if(s.fill)p.fill=rgb(s.fill);
+        else if(s.fillSwatch)p.fill=swatchColor(d,s.fillSwatch);
+        else if(s.gradient)p.fill=gradientColor(d,s.gradient);
+        return p;
+    }
+    function paint(t,s,p,fresh){
+        var i,ds=[],cap=s.cap,join=s.join;
+        if(s.clearFill||(fresh&&!p.fill))t.filled=false;
+        if(p.fill){t.filled=true;t.fillColor=p.fill;}
+        if(s.clearStroke||(fresh&&!p.stroke))t.stroked=false;
+        if(p.stroke){t.stroked=true;t.strokeColor=p.stroke;}
+        if(t.stroked){
+            if(typeof s.strokeWidth==="number")t.strokeWidth=s.strokeWidth*scale;
+            if(fresh||cap){
+                if(cap==="square")t.strokeCap=StrokeCap.PROJECTINGENDCAP;
+                else if(cap==="butt")t.strokeCap=StrokeCap.BUTTENDCAP;
+                else t.strokeCap=StrokeCap.ROUNDENDCAP;
+            }
+            if(fresh||join){
+                if(join==="bevel")t.strokeJoin=StrokeJoin.BEVELENDJOIN;
+                else if(join==="miter")t.strokeJoin=StrokeJoin.MITERENDJOIN;
+                else t.strokeJoin=StrokeJoin.ROUNDENDJOIN;
+            }
+            if(s.dashes){
+                for(i=0;i<s.dashes.length;i++)ds.push(s.dashes[i]*scale);
+                t.strokeDashes=ds.length?ds:{};
+                t.strokeDashOffset=(s.dashOffset||0)*scale;
+            }
+            if(p.brush)p.brush.applyTo(t);
+        }
+    }
+    function formatText(t,s,fresh){
+        stage="resolve font";
+        var font=s.font?app.textFonts.getByName(s.font):null,attrs,para;
+        if(s.text!==undefined){
+            stage="set text";
+            t.contents=s.text.replace(/\r\n?|\n/g,"\r");
+        }
+        stage="character attributes";
+        attrs=t.textRange.characterAttributes;
+        if(font){stage="set font";attrs.textFont=font;}
+        if(s.fontSize){stage="set size";attrs.size=s.fontSize*scale;}
+        if(s.fill){stage="text color";attrs.fillColor=rgb(s.fill);}
+        if(s.leading||fresh){
+            stage="leading";
+            attrs.autoLeading=false;
+            attrs.leading=(s.leading||s.fontSize*1.2)*scale;
+        }
+        if(typeof s.tracking==="number"){stage="tracking";attrs.tracking=s.tracking;}
+        if(s.align||fresh){
+            stage="paragraph alignment";
+            para=t.textRange.paragraphAttributes;
+            if(s.align==="center")para.justification=Justification.CENTER;
+            else if(s.align==="right")para.justification=Justification.RIGHT;
+            else para.justification=Justification.LEFT;
+        }
+    }
+    function draw(d,layer,s,rect,created){
+        var t,r,w=(s.width||0)*scale,h=(s.height||0)*scale,base,box,ref;
+        var x=rect[0]+(s.x||0)*scale,y=rect[1]-(s.y||0)*scale;
+        stage="create "+s.kind;
+        if(s.kind==="text"||s.kind==="areaText"||s.kind==="pathText"){
+            // Some hosts reject layer.textFrames.pointText or writes to t.anchor.
+            // Use the document factory on the requested active layer.
+            stage="activate text layer";
+            d.activeLayer=layer;
+            if(s.kind==="text"){
+                stage="document pointText";
+                t=d.textFrames.pointText([x,y]);created.push(t);
+            }else{
+                stage="create text container";
+                base=s.kind==="areaText"?layer.pathItems.rectangle(y,x,w,h):layer.pathItems.add();
+                created.push(base);
+                if(s.kind==="pathText")setNewPath(base,s,rect);
+                base.filled=false;base.stroked=false;
+                stage="document "+s.kind;
+                t=s.kind==="areaText"?d.textFrames.areaText(base):d.textFrames.pathText(base);
+                created[created.length-1]=t;
+            }
+            if(t.layer&&t.layer!==layer){stage="move text to layer";t.move(layer,ElementPlacement.PLACEATBEGINNING);}
+            formatText(t,s,true);
+            if(s.kind==="text"&&(s.align==="center"||s.align==="right")){
+                // Preserve the baseline supplied to pointText. Match the composed line box
+                // instead of assigning the unsupported TextFrame.anchor property.
+                stage="check horizontal alignment";
+                box=t.geometricBounds;
+                ref=s.align==="center"?(box[0]+box[2])/2:box[2];
+                if(Math.abs(x-ref)>0.001)t.translate(x-ref,0);
+            }
+        }else{
+            if(s.kind==="rect"){
+                r=(s.radius||0)*scale;
+                t=r?layer.pathItems.roundedRectangle(y,x,w,h,r,r):layer.pathItems.rectangle(y,x,w,h);
+            }else if(s.kind==="ellipse")t=layer.pathItems.ellipse(y,x,w,h);
+            else t=layer.pathItems.add();
+            created.push(t);
+            if(s.kind==="path")setNewPath(t,s,rect);
+            stage="apply path appearance";
+            paint(t,s,paints(d,s),true);
+        }
+        if(s.name){stage="set name";t.name=s.name;}
+        if(typeof s.opacity==="number"){stage="set opacity";t.opacity=s.opacity;}
+        stage="read back";
+        return t;
+    }
+    function palette(d){
+        var added=[],names=[],i,j,s,t;
+        for(i=0;i<a.swatches.length;i++)for(j=0;j<d.swatches.length;j++)
+            if(String(d.swatches[j].name)===a.swatches[i].name)fail("Swatch already exists: "+a.swatches[i].name);
+        try{
+            for(i=0;i<a.swatches.length;i++){
+                s=a.swatches[i];t=d.swatches.add();added.push(t);
+                t.color=s.hex?rgb(s.hex):cmyk(s.cmyk);t.name=s.name;
+                names.push(String(t.name));
+            }
+            return {names:names};
+        }catch(e){cleanup(added);throw e;}
+    }
+    function appearance(d){
+        var t,ts,i,p,dup,out,hasPaint,needsStroke;
+        if(key==="palette")return palette(d);
+        if(key==="style"){
+            ts=targets(d,a.ids);
+            needsStroke=!!(a.strokeWidth||a.brush||a.cap||a.join||a.dashes);
+            hasPaint=!!(needsStroke||a.stroke||a.strokeSwatch||a.clearStroke||a.fill||a.fillSwatch||a.gradient||a.clearFill);
+            for(i=0;i<ts.length;i++){
+                t=ts[i];
+                if(hasPaint&&(itemType(t)!=="path"||t.clipping))fail("Paint requires ordinary, non-mask paths.");
+                if((a.fill||a.fillSwatch||a.gradient)&&!t.closed)fail("Close the path before filling.");
+                if(needsStroke&&!a.stroke&&!a.strokeSwatch&&!t.stroked)fail("Specify a stroke for an unstroked path.");
+            }
+            p=paints(d,a);
+            for(i=0;i<ts.length;i++){
+                if(hasPaint)paint(ts[i],a,p,false);
+                if(typeof a.opacity==="number")ts[i].opacity=a.opacity;
+            }
+            return {ids:idsOf(ts)};
+        }
+        t=findItem(d,a.id,true);
+        if(itemType(t)!=="text")fail("A live text frame is required.");
+        if(key==="edit_text"){
+            formatText(t,a,false);
+            if(typeof a.opacity==="number")t.opacity=a.opacity;
+            return {id:idOf(t)};
+        }
+        if(key==="outline_text"){
+            dup=t.duplicate();
+            try{
+                out=dup.createOutline();
+                if(a.name)out.name=a.name;
+                shift(out,a.dx||0,a.dy||0);
+                return {id:idOf(out),sourceId:idOf(t)};
+            }catch(e){cleanup([out||dup]);throw e;}
+        }
+        fail("Unknown appearance command.");
+    }

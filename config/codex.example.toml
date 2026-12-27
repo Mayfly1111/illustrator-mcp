@@ -1,0 +1,6 @@
+[mcp_servers.illustrator]
+command = "C:\\Program Files\\nodejs\\node.exe"
+args = ["D:\\MCP\\Illustrator-MCP-1.1.3\\server\\illustrator.cjs"]
+enabled = true
+startup_timeout_sec = 20
+tool_timeout_sec = 125

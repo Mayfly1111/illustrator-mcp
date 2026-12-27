@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="90mm" height="90mm" viewBox="0 0 90 90">
+  <title>星轨 · Star Trails</title>
+  <defs>
+    <radialGradient id="gradient-2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(87.3 0 0 87.3 1.3500000000000014 1.3500000000000014)" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#13647A" stop-opacity="1"/><stop offset="62%" stop-color="#103954" stop-opacity="1"/><stop offset="100%" stop-color="#0B1C35" stop-opacity="1"/></radialGradient>
+    <radialGradient id="gradient-148" gradientUnits="userSpaceOnUse" gradientTransform="matrix(9.2 0 0 9.2 40.4 40.4)" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#FFB462" stop-opacity="1"/><stop offset="62%" stop-color="#F46145" stop-opacity="1"/><stop offset="100%" stop-color="#B12D32" stop-opacity="1"/></radialGradient>
+    <path id="baseline-150" d="M 17.36374034351559 30.305540084801606 C 20.936097834612973 23.586912807616542 26.833620459612696 18.399730359852885 33.95327332445591 15.714170154222664 C 41.07292618929912 13.028609948592445 48.92707381070089 13.028609948592445 56.0467266755441 15.714170154222668 C 63.16637954038731 18.39973035985289 69.06390216538703 23.586912807616557 72.63625965648441 30.305540084801624"/>
+  </defs>
+  <g id="layer-1" inkscape:groupmode="layer" inkscape:label="01 · Enamel" aria-label="01 · Enamel">
+    <title>01 · Enamel</title>
+    <ellipse id="object-1" aria-label="Metal rim" fill="#D8A453" cx="45" cy="45" rx="44.5" ry="44.5"/>
+    <ellipse id="object-2" aria-label="Deep sky" fill="url(#gradient-2)" cx="45" cy="45" rx="43.65" ry="43.65"/>
+    <ellipse id="object-3" aria-label="Ring 42.85" fill="none" stroke="#FFF1C6" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" cx="45" cy="45" rx="42.85" ry="42.85"/>
+    <ellipse id="object-4" aria-label="Ring 38.8" fill="none" stroke="#D8A453" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round" cx="45" cy="45" rx="38.8" ry="38.8"/>
+    <ellipse id="object-5" aria-label="Ring 38.15" fill="none" stroke="#D8A453" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" cx="45" cy="45" rx="38.15" ry="38.15"/>
+  </g>
+  <g id="layer-2" inkscape:groupmode="layer" inkscape:label="02 · Scale" aria-label="02 · Scale">
+    <title>02 · Scale</title>
+    <path id="object-6" aria-label="Tick 0" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 45 5.600000000000001 L 45 3"/>
+    <path id="object-7" aria-label="Tick 1" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 48.54288094269231 4.504685522570547 L 48.66054119540164 3.1598226801466893"/>
+    <path id="object-8" aria-label="Tick 2" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 52.05879842216072 4.967564840053747 L 52.29322346201108 3.638074373487264"/>
+    <path id="object-9" aria-label="Tick 3" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 55.52099418341747 5.735115161349377 L 55.87039989430587 4.431115295859129"/>
+    <path id="object-10" aria-label="Tick 4" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 58.90311882618844 6.801494965052825 L 59.36484601967809 5.532909926991849"/>
+    <path id="object-11" aria-label="Tick 5" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 62.17943233975943 8.158588456960182 L 62.749966993109375 6.9350729444607"/>
+    <path id="object-12" aria-label="Tick 6" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 64.7 10.878599090893118 L 66 8.626933041053576"/>
+    <path id="object-13" aria-label="Tick 7" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 68.31588213767002 11.701469399652481 L 69.09021032674394 10.595614139862342"/>
+    <path id="object-14" aria-label="Tick 8" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 71.12931633375783 13.860293387213545 L 71.99707960683466 12.826133389002926"/>
+    <path id="object-15" aria-label="Tick 9" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 73.74389065523316 16.25610934476685 L 74.698484809835 15.301515190165006"/>
+    <path id="object-16" aria-label="Tick 10" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 76.13970661278645 18.87068366624218 L 77.17386661099707 18.00292039316535"/>
+    <path id="object-17" aria-label="Tick 11" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 78.29853060034752 21.68411786232998 L 79.40438586013767 20.909789673256064"/>
+    <path id="object-18" aria-label="Tick 12" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 79.12140090910688 25.300000000000004 L 81.37306695894642 24.000000000000004"/>
+    <path id="object-19" aria-label="Tick 13" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 81.84141154303981 27.820567660240567 L 83.0649270555393 27.250033006890625"/>
+    <path id="object-20" aria-label="Tick 14" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 83.19850503494717 31.096881173811568 L 84.46709007300815 30.635153980321913"/>
+    <path id="object-21" aria-label="Tick 15" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 84.26488483865063 34.47900581658253 L 85.56888470414087 34.12960010569413"/>
+    <path id="object-22" aria-label="Tick 16" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 85.03243515994626 37.94120157783928 L 86.36192562651274 37.70677653798893"/>
+    <path id="object-23" aria-label="Tick 17" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 85.49531447742945 41.45711905730769 L 86.84017731985331 41.33945880459836"/>
+    <path id="object-24" aria-label="Tick 18" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 84.4 45 L 87 45"/>
+    <path id="object-25" aria-label="Tick 19" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 85.49531447742945 48.54288094269231 L 86.84017731985331 48.66054119540164"/>
+    <path id="object-26" aria-label="Tick 20" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 85.03243515994626 52.05879842216072 L 86.36192562651274 52.29322346201107"/>
+    <path id="object-27" aria-label="Tick 21" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 84.26488483865063 55.52099418341747 L 85.56888470414087 55.87039989430587"/>
+    <path id="object-28" aria-label="Tick 22" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 83.19850503494717 58.90311882618843 L 84.46709007300815 59.36484601967808"/>
+    <path id="object-29" aria-label="Tick 23" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 81.84141154303981 62.17943233975943 L 83.0649270555393 62.749966993109375"/>
+    <path id="object-30" aria-label="Tick 24" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 79.12140090910688 64.69999999999999 L 81.37306695894642 66"/>
+    <path id="object-31" aria-label="Tick 25" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 78.29853060034752 68.31588213767002 L 79.40438586013767 69.09021032674394"/>
+    <path id="object-32" aria-label="Tick 26" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 76.13970661278645 71.12931633375783 L 77.17386661099707 71.99707960683465"/>
+    <path id="object-33" aria-label="Tick 27" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 73.74389065523316 73.74389065523314 L 74.698484809835 74.698484809835"/>
+    <path id="object-34" aria-label="Tick 28" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 71.12931633375783 76.13970661278645 L 71.99707960683466 77.17386661099707"/>
+    <path id="object-35" aria-label="Tick 29" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 68.31588213767002 78.29853060034752 L 69.09021032674394 79.40438586013767"/>
+    <path id="object-36" aria-label="Tick 30" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 64.7 79.12140090910688 L 66 81.37306695894642"/>
+    <path id="object-37" aria-label="Tick 31" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 62.17943233975943 81.84141154303981 L 62.749966993109375 83.0649270555393"/>
+    <path id="object-38" aria-label="Tick 32" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 58.90311882618844 83.19850503494717 L 59.36484601967809 84.46709007300815"/>
+    <path id="object-39" aria-label="Tick 33" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 55.52099418341747 84.26488483865063 L 55.87039989430587 85.56888470414087"/>
+    <path id="object-40" aria-label="Tick 34" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 52.05879842216072 85.03243515994626 L 52.29322346201108 86.36192562651274"/>
+    <path id="object-41" aria-label="Tick 35" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 48.54288094269231 85.49531447742945 L 48.66054119540164 86.84017731985331"/>
+    <path id="object-42" aria-label="Tick 36" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 45 84.4 L 45 87"/>
+    <path id="object-43" aria-label="Tick 37" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 41.45711905730769 85.49531447742945 L 41.33945880459835 86.84017731985331"/>
+    <path id="object-44" aria-label="Tick 38" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 37.94120157783928 85.03243515994626 L 37.70677653798893 86.36192562651274"/>
+    <path id="object-45" aria-label="Tick 39" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 34.47900581658253 84.26488483865063 L 34.129600105694124 85.56888470414087"/>
+    <path id="object-46" aria-label="Tick 40" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 31.096881173811568 83.19850503494717 L 30.635153980321913 84.46709007300815"/>
+    <path id="object-47" aria-label="Tick 41" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 27.820567660240574 81.84141154303983 L 27.25003300689063 83.0649270555393"/>
+    <path id="object-48" aria-label="Tick 42" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 25.300000000000008 79.12140090910688 L 24.00000000000001 81.37306695894642"/>
+    <path id="object-49" aria-label="Tick 43" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 21.684117862329988 78.29853060034753 L 20.909789673256075 79.40438586013767"/>
+    <path id="object-50" aria-label="Tick 44" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 18.870683666242176 76.13970661278645 L 18.002920393165347 77.17386661099707"/>
+    <path id="object-51" aria-label="Tick 45" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 16.25610934476685 73.74389065523316 L 15.301515190165006 74.698484809835"/>
+    <path id="object-52" aria-label="Tick 46" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 13.860293387213549 71.12931633375783 L 12.826133389002926 71.99707960683466"/>
+    <path id="object-53" aria-label="Tick 47" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 11.701469399652495 68.31588213767003 L 10.595614139862356 69.09021032674394"/>
+    <path id="object-54" aria-label="Tick 48" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 10.878599090893118 64.69999999999999 L 8.626933041053576 66"/>
+    <path id="object-55" aria-label="Tick 49" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 8.158588456960182 62.17943233975943 L 6.9350729444607 62.74996699310938"/>
+    <path id="object-56" aria-label="Tick 50" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 6.801494965052825 58.90311882618844 L 5.532909926991849 59.3648460196781"/>
+    <path id="object-57" aria-label="Tick 51" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 5.735115161349377 55.52099418341748 L 4.431115295859136 55.87039989430588"/>
+    <path id="object-58" aria-label="Tick 52" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 4.967564840053747 52.05879842216071 L 3.638074373487264 52.29322346201107"/>
+    <path id="object-59" aria-label="Tick 53" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 4.504685522570547 48.54288094269232 L 3.1598226801466893 48.66054119540166"/>
+    <path id="object-60" aria-label="Tick 54" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 5.600000000000001 45.00000000000001 L 3 45.00000000000001"/>
+    <path id="object-61" aria-label="Tick 55" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 4.504685522570547 41.45711905730771 L 3.1598226801466893 41.339458804598365"/>
+    <path id="object-62" aria-label="Tick 56" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 4.967564840053747 37.94120157783928 L 3.638074373487264 37.70677653798892"/>
+    <path id="object-63" aria-label="Tick 57" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 5.73511516134937 34.47900581658255 L 4.431115295859129 34.129600105694145"/>
+    <path id="object-64" aria-label="Tick 58" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 6.801494965052825 31.096881173811568 L 5.532909926991849 30.635153980321917"/>
+    <path id="object-65" aria-label="Tick 59" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 8.158588456960175 27.820567660240574 L 6.9350729444607 27.250033006890632"/>
+    <path id="object-66" aria-label="Tick 60" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 10.878599090893118 25.299999999999997 L 8.626933041053576 23.999999999999996"/>
+    <path id="object-67" aria-label="Tick 61" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 11.701469399652474 21.684117862329988 L 10.595614139862334 20.909789673256075"/>
+    <path id="object-68" aria-label="Tick 62" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 13.860293387213542 18.87068366624218 L 12.82613338900292 18.00292039316535"/>
+    <path id="object-69" aria-label="Tick 63" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 16.256109344766838 16.25610934476685 L 15.301515190164999 15.301515190165006"/>
+    <path id="object-70" aria-label="Tick 64" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 18.870683666242172 13.860293387213549 L 18.002920393165343 12.826133389002926"/>
+    <path id="object-71" aria-label="Tick 65" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 21.684117862329966 11.701469399652495 L 20.909789673256054 10.595614139862356"/>
+    <path id="object-72" aria-label="Tick 66" fill="none" stroke="#FFF1C6" stroke-width="0.46" stroke-linecap="butt" stroke-linejoin="round" d="M 25.299999999999983 10.878599090893125 L 23.999999999999982 8.626933041053583"/>
+    <path id="object-73" aria-label="Tick 67" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 27.82056766024055 8.158588456960189 L 27.250033006890604 6.935072944460714"/>
+    <path id="object-74" aria-label="Tick 68" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 31.09688117381154 6.801494965052832 L 30.63515398032189 5.532909926991856"/>
+    <path id="object-75" aria-label="Tick 69" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 34.479005816582536 5.735115161349377 L 34.12960010569414 4.431115295859129"/>
+    <path id="object-76" aria-label="Tick 70" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 37.94120157783928 4.967564840053747 L 37.70677653798893 3.638074373487264"/>
+    <path id="object-77" aria-label="Tick 71" fill="none" stroke="#D8A453" stroke-width="0.16" stroke-linecap="butt" stroke-linejoin="round" d="M 41.45711905730769 4.504685522570547 L 41.33945880459835 3.1598226801466893"/>
+  </g>
+  <g id="layer-3" inkscape:groupmode="layer" inkscape:label="03 · Orbits" aria-label="03 · Orbits">
+    <title>03 · Orbits</title>
+    <ellipse id="object-78" aria-label="Ring 28.5" fill="none" stroke="#79CABB" stroke-width="0.16" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" cx="45" cy="45" rx="28.5" ry="28.5"/>
+    <ellipse id="object-79" aria-label="Ring 27.8" fill="none" stroke="#79CABB" stroke-width="0.28" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.3 1.6" stroke-dashoffset="0" opacity="0.78" cx="45" cy="45" rx="27.8" ry="27.8"/>
+    <ellipse id="object-80" aria-label="Ring 19.6" fill="none" stroke="#D8A453" stroke-width="0.14" stroke-linecap="round" stroke-linejoin="round" cx="45" cy="45" rx="19.6" ry="19.6"/>
+    <ellipse id="object-81" aria-label="Ring 18.9" fill="none" stroke="#FFF1C6" stroke-width="0.24" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.22 1.6" stroke-dashoffset="0" opacity="0.62" cx="45" cy="45" rx="18.9" ry="18.9"/>
+    <path id="object-82" aria-label="Golden arc -75" fill="none" stroke="#D8A453" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 51.47047612756302 20.851854342773294 C 57.38951012912831 22.437854723465072 62.51989498457223 26.142544168186394 65.8871952853234 31.262275548229844 C 69.25449558607457 36.3820069282733 70.62415947197196 42.5601614655495 69.73604096452361 48.62329648268116 C 68.84792245707526 54.68643149981283 65.76388412550877 60.212214721784775 61.06969024216349 64.15111107797445"/>
+    <ellipse id="object-83" aria-label="Satellite -75" fill="#F05A3F" stroke="#FFF1C6" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" cx="61.06969024216349" cy="64.15111107797445" rx="1.5" ry="1.5"/>
+    <path id="object-84" aria-label="Star -75" fill="#FFF1C6" d="M 51.47047612756302 18.601854342773294 L 51.88413359455715 20.438196875779163 L 53.72047612756302 20.851854342773294 L 51.88413359455715 21.265511809767425 L 51.47047612756302 23.101854342773294 L 51.05681866056889 21.265511809767425 L 49.22047612756302 20.851854342773294 L 51.05681866056889 20.438196875779163 Z"/>
+    <path id="object-85" aria-label="Golden arc 105" fill="none" stroke="#D8A453" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 38.52952387243698 69.1481456572267 C 32.61048987087169 67.56214527653493 27.48010501542776 63.85745583181361 24.112804714676592 58.737724451770156 C 20.745504413925424 53.6179930717267 19.37584052802803 47.439838534450494 20.26395903547639 41.37670351731883 C 21.15207754292475 35.313568500187166 24.236115874491233 29.78778527821522 28.930309757836515 25.84888892202555"/>
+    <ellipse id="object-86" aria-label="Satellite 105" fill="#F05A3F" stroke="#FFF1C6" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" cx="28.930309757836515" cy="25.84888892202555" rx="1.5" ry="1.5"/>
+    <path id="object-87" aria-label="Star 105" fill="#FFF1C6" d="M 38.52952387243698 66.8981456572267 L 38.94318133943111 68.73448819023258 L 40.77952387243698 69.1481456572267 L 38.94318133943111 69.56180312422083 L 38.52952387243698 71.3981456572267 L 38.11586640544285 69.56180312422083 L 36.27952387243698 69.1481456572267 L 38.11586640544285 68.73448819023258 Z"/>
+    <path id="object-88" aria-label="Side ornament 0" fill="#D8A453" d="M 78.3 42.2 L 78.8147737367038 44.48522626329619 L 81.1 45 L 78.8147737367038 45.51477373670381 L 78.3 47.8 L 77.7852262632962 45.51477373670381 L 75.5 45 L 77.7852262632962 44.48522626329619 Z"/>
+    <ellipse id="object-89" aria-label="Pin 0 -14" fill="#79CABB" cx="77.31084768499068" cy="36.944000876531064" rx="0.32" ry="0.32"/>
+    <ellipse id="object-90" aria-label="Pin 0 -9" fill="#79CABB" cx="77.89002174181809" cy="39.79073231416031" rx="0.32" ry="0.32"/>
+    <ellipse id="object-91" aria-label="Pin 0 9" fill="#79CABB" cx="77.89002174181809" cy="50.20926768583969" rx="0.32" ry="0.32"/>
+    <ellipse id="object-92" aria-label="Pin 0 14" fill="#79CABB" cx="77.31084768499068" cy="53.055999123468936" rx="0.32" ry="0.32"/>
+    <path id="object-93" aria-label="Side ornament 180" fill="#D8A453" d="M 11.700000000000003 42.20000000000001 L 12.21477373670381 44.4852262632962 L 14.500000000000004 45.00000000000001 L 12.21477373670381 45.514773736703816 L 11.700000000000003 47.800000000000004 L 11.185226263296196 45.514773736703816 L 8.900000000000002 45.00000000000001 L 11.185226263296196 44.4852262632962 Z"/>
+    <ellipse id="object-94" aria-label="Pin 180 -14" fill="#79CABB" cx="12.689152315009324" cy="53.055999123468936" rx="0.32" ry="0.32"/>
+    <ellipse id="object-95" aria-label="Pin 180 -9" fill="#79CABB" cx="12.109978258181918" cy="50.20926768583969" rx="0.32" ry="0.32"/>
+    <ellipse id="object-96" aria-label="Pin 180 9" fill="#79CABB" cx="12.109978258181918" cy="39.790732314160316" rx="0.32" ry="0.32"/>
+    <ellipse id="object-97" aria-label="Pin 180 14" fill="#79CABB" cx="12.689152315009316" cy="36.94400087653107" rx="0.32" ry="0.32"/>
+    <path id="object-98" aria-label="Sunburst 0 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 53.62937761381374 47.556138102335304 L 58.711122208615166 49.061419429266095"/>
+    <path id="object-99" aria-label="Sunburst 0 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 53.31491579260158 48.44415089128581 L 60.52117614618962 51.429081663733506"/>
+    <path id="object-100" aria-label="Sunburst 0 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 52.90935401395769 49.29442884233647 L 57.5670847110661 51.8233702717124"/>
+    <ellipse id="object-101" aria-label="Marker 0" fill="#FFF1C6" cx="64.86340994899267" cy="53.22769379584943" rx="0.41" ry="0.41"/>
+    <path id="object-102" aria-label="Sunburst 1 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 49.29442884233647 52.90935401395769 L 51.8233702717124 57.5670847110661"/>
+    <path id="object-103" aria-label="Sunburst 1 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 48.44415089128581 53.31491579260158 L 51.42908166373351 60.52117614618962"/>
+    <path id="object-104" aria-label="Sunburst 1 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 47.556138102335304 53.62937761381374 L 49.061419429266095 58.711122208615166"/>
+    <ellipse id="object-105" aria-label="Marker 1" fill="#FFF1C6" cx="53.22769379584943" cy="64.86340994899267" rx="0.41" ry="0.41"/>
+    <path id="object-106" aria-label="Sunburst 2 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 42.443861897664696 53.62937761381374 L 40.938580570733905 58.711122208615166"/>
+    <path id="object-107" aria-label="Sunburst 2 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 41.55584910871419 53.31491579260158 L 38.570918336266494 60.52117614618962"/>
+    <path id="object-108" aria-label="Sunburst 2 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 40.70557115766353 52.90935401395769 L 38.1766297282876 57.5670847110661"/>
+    <ellipse id="object-109" aria-label="Marker 2" fill="#FFF1C6" cx="36.77230620415057" cy="64.86340994899267" rx="0.41" ry="0.41"/>
+    <path id="object-110" aria-label="Sunburst 3 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 37.09064598604231 49.29442884233648 L 32.4329152889339 51.823370271712406"/>
+    <path id="object-111" aria-label="Sunburst 3 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 36.68508420739842 48.44415089128581 L 29.478823853810383 51.42908166373351"/>
+    <path id="object-112" aria-label="Sunburst 3 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 36.37062238618626 47.556138102335304 L 31.288877791384838 49.061419429266095"/>
+    <ellipse id="object-113" aria-label="Marker 3" fill="#FFF1C6" cx="25.136590051007335" cy="53.22769379584943" rx="0.41" ry="0.41"/>
+    <path id="object-114" aria-label="Sunburst 4 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 36.37062238618626 42.443861897664696 L 31.288877791384838 40.93858057073391"/>
+    <path id="object-115" aria-label="Sunburst 4 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 36.68508420739842 41.5558491087142 L 29.47882385381038 38.5709183362665"/>
+    <path id="object-116" aria-label="Sunburst 4 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 37.09064598604231 40.70557115766353 L 32.4329152889339 38.1766297282876"/>
+    <ellipse id="object-117" aria-label="Marker 4" fill="#FFF1C6" cx="25.13659005100733" cy="36.77230620415058" rx="0.41" ry="0.41"/>
+    <path id="object-118" aria-label="Sunburst 5 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 40.70557115766352 37.09064598604231 L 38.176629728287594 32.4329152889339"/>
+    <path id="object-119" aria-label="Sunburst 5 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 41.55584910871419 36.68508420739842 L 38.570918336266494 29.478823853810383"/>
+    <path id="object-120" aria-label="Sunburst 5 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 42.443861897664696 36.37062238618626 L 40.938580570733905 31.288877791384838"/>
+    <ellipse id="object-121" aria-label="Marker 5" fill="#FFF1C6" cx="36.772306204150574" cy="25.13659005100733" rx="0.41" ry="0.41"/>
+    <path id="object-122" aria-label="Sunburst 6 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 47.556138102335304 36.37062238618626 L 49.06141942926609 31.288877791384838"/>
+    <path id="object-123" aria-label="Sunburst 6 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 48.44415089128581 36.68508420739842 L 51.42908166373351 29.478823853810383"/>
+    <path id="object-124" aria-label="Sunburst 6 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 49.294428842336465 37.090645986042304 L 51.82337027171239 32.432915288933884"/>
+    <ellipse id="object-125" aria-label="Marker 6" fill="#FFF1C6" cx="53.22769379584943" cy="25.13659005100734" rx="0.41" ry="0.41"/>
+    <path id="object-126" aria-label="Sunburst 7 -6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 52.90935401395769 40.70557115766352 L 57.5670847110661 38.176629728287594"/>
+    <path id="object-127" aria-label="Sunburst 7 0" fill="none" stroke="#79CABB" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" d="M 53.31491579260158 41.55584910871419 L 60.52117614618962 38.570918336266494"/>
+    <path id="object-128" aria-label="Sunburst 7 6" fill="none" stroke="#79CABB" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round" d="M 53.62937761381374 42.443861897664696 L 58.711122208615166 40.938580570733905"/>
+    <ellipse id="object-129" aria-label="Marker 7" fill="#FFF1C6" cx="64.86340994899267" cy="36.772306204150574" rx="0.41" ry="0.41"/>
+  </g>
+  <g id="layer-4" inkscape:groupmode="layer" inkscape:label="04 · Compass rose" aria-label="04 · Compass rose">
+    <title>04 · Compass rose</title>
+    <ellipse id="object-130" aria-label="Rose base" fill="#0B1C35" stroke="#D8A453" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" cx="45" cy="45" rx="11.1" ry="11.1"/>
+    <path id="object-131" aria-label="Light 45" fill="#79CABB" d="M 46.979898987322336 46.97989898732233 L 50.456472362797314 46.25972590432564 L 56.59655121145938 56.59655121145938 Z"/>
+    <path id="object-132" aria-label="Shadow 45" fill="#13647A" d="M 46.979898987322336 46.97989898732233 L 56.59655121145938 56.59655121145938 L 46.25972590432564 50.456472362797314 Z"/>
+    <path id="object-133" aria-label="Light 135" fill="#79CABB" d="M 43.02010101267767 46.979898987322336 L 43.74027409567436 50.456472362797314 L 33.40344878854062 56.59655121145938 Z"/>
+    <path id="object-134" aria-label="Shadow 135" fill="#13647A" d="M 43.02010101267767 46.979898987322336 L 33.40344878854062 56.59655121145938 L 39.543527637202686 46.25972590432564 Z"/>
+    <path id="object-135" aria-label="Light 225" fill="#79CABB" d="M 43.020101012677664 43.02010101267767 L 39.543527637202686 43.74027409567436 L 33.403448788540615 33.40344878854062 Z"/>
+    <path id="object-136" aria-label="Shadow 225" fill="#13647A" d="M 43.020101012677664 43.02010101267767 L 33.403448788540615 33.40344878854062 L 43.74027409567435 39.543527637202686 Z"/>
+    <path id="object-137" aria-label="Light 315" fill="#79CABB" d="M 46.97989898732233 43.020101012677664 L 46.25972590432564 39.543527637202686 L 56.59655121145938 33.403448788540615 Z"/>
+    <path id="object-138" aria-label="Shadow 315" fill="#13647A" d="M 46.97989898732233 43.020101012677664 L 56.59655121145938 33.403448788540615 L 50.456472362797314 43.74027409567435 Z"/>
+    <path id="object-139" aria-label="Light 0" fill="#FFF1C6" d="M 47.8 45 L 50.1730933865542 41.76749248817745 L 68.2 45 Z"/>
+    <path id="object-140" aria-label="Shadow 0" fill="#D8A453" d="M 47.8 45 L 68.2 45 L 50.1730933865542 48.23250751182255 Z"/>
+    <path id="object-141" aria-label="Light 90" fill="#FFF1C6" d="M 45 47.8 L 48.23250751182255 50.1730933865542 L 45 68.2 Z"/>
+    <path id="object-142" aria-label="Shadow 90" fill="#D8A453" d="M 45 47.8 L 45 68.2 L 41.76749248817745 50.1730933865542 Z"/>
+    <path id="object-143" aria-label="Light 180" fill="#FFF1C6" d="M 42.2 45 L 39.8269066134458 48.23250751182255 L 21.8 45 Z"/>
+    <path id="object-144" aria-label="Shadow 180" fill="#D8A453" d="M 42.2 45 L 21.8 45 L 39.8269066134458 41.76749248817745 Z"/>
+    <path id="object-145" aria-label="Light 270" fill="#FFF1C6" d="M 45 42.2 L 41.76749248817745 39.8269066134458 L 44.99999999999999 21.8 Z"/>
+    <path id="object-146" aria-label="Shadow 270" fill="#F05A3F" d="M 45 42.2 L 44.99999999999999 21.8 L 48.23250751182255 39.8269066134458 Z"/>
+    <path id="object-147" aria-label="Bezel" fill="#0B1C35" stroke="#D8A453" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="miter" d="M 47.39177145228181 39.22575292180446 L 50.77424707819554 42.60822854771819 L 50.77424707819554 47.39177145228181 L 47.39177145228181 50.77424707819554 L 42.60822854771819 50.77424707819554 L 39.22575292180446 47.39177145228181 L 39.22575292180446 42.60822854771819 L 42.608228547718184 39.22575292180446 Z"/>
+    <ellipse id="object-148" aria-label="Jewel" fill="url(#gradient-148)" cx="45" cy="45" rx="4.6" ry="4.6"/>
+    <path id="object-149" aria-label="Glint" fill="#FFF1C6" d="M 45 41.65 L 45.61589000641348 44.38410999358652 L 48.35 45 L 45.61589000641348 45.61589000641348 L 45 48.35 L 44.38410999358652 45.61589000641348 L 41.65 45 L 44.38410999358652 44.38410999358652 Z"/>
+  </g>
+  <g id="layer-5" inkscape:groupmode="layer" inkscape:label="05 · Lettering" aria-label="05 · Lettering">
+    <title>05 · Lettering</title>
+    <text id="object-150" aria-label="Arc title" fill="#FFF1C6" font-family="Georgia" font-size="3.65" text-anchor="middle" xml:space="preserve" letter-spacing="0.82125"><textPath xlink:href="#baseline-150" startOffset="50%">STAR  ·  TRAILS</textPath></text>
+    <text id="object-151" aria-label="Title" fill="#FFF1C6" font-family="Microsoft YaHei" font-size="4.75" text-anchor="middle" xml:space="preserve" x="45" y="79.15"><tspan x="45" y="79.15">星  轨</tspan></text>
+    <path id="object-152" aria-label="Rule -1" fill="none" stroke="#D8A453" stroke-width="0.24" stroke-linecap="round" stroke-linejoin="round" d="M 35.2 77.3 L 29.5 77.3"/>
+    <ellipse id="object-153" aria-label="Finial -1" fill="#D8A453" cx="28.4" cy="77.3" rx="0.42" ry="0.42"/>
+    <path id="object-154" aria-label="Rule 1" fill="none" stroke="#D8A453" stroke-width="0.24" stroke-linecap="round" stroke-linejoin="round" d="M 54.8 77.3 L 60.5 77.3"/>
+    <ellipse id="object-155" aria-label="Finial 1" fill="#D8A453" cx="61.6" cy="77.3" rx="0.42" ry="0.42"/>
+  </g>
+</svg>

@@ -1,0 +1,191 @@
+    function manageLayer(d){
+        var l=layerByName(d,a.name),v;
+        if(a.action==="create"){
+            if(l)fail("Layer name already exists.");
+            l=d.layers.add();
+            try{l.name=a.name;}catch(e){cleanup([l]);throw e;}
+        }else{
+            if(!l)fail("Layer not found: "+a.name);
+            if(a.rename&&a.rename!==a.name)uniqueLayer(d,a.rename);
+        }
+        if(a.locked===false)l.locked=false;
+        if(a.rename)l.name=a.rename;
+        if(typeof a.visible==="boolean")l.visible=a.visible;
+        if(a.locked===true)l.locked=true;
+        return {name:String(l.name),visible:l.visible,locked:l.locked};
+    }
+    function manageArtboard(d){
+        var boards=d.artboards,first=boards[0].artboardRect,i=a.index,b,r,left,top,w,h,rect;
+        if(a.action!=="add"&&i>=boards.length)fail("Artboard index out of bounds.");
+        if(a.action==="activate")boards.setActiveArtboardIndex(i);
+        else{
+            b=a.action==="add"?null:boards[i];r=b?b.artboardRect:first;
+            left=a.x===undefined?r[0]:first[0]+a.x*scale;
+            top=a.y===undefined?r[1]:first[1]-a.y*scale;
+            w=a.width===undefined?r[2]-r[0]:a.width*scale;
+            h=a.height===undefined?r[1]-r[3]:a.height*scale;
+            rect=[left,top,left+w,top-h];
+            if(!b){
+                b=boards.add(rect);i=boards.length-1;
+                try{
+                    if(a.name)b.name=a.name;
+                    boards.setActiveArtboardIndex(i);
+                }catch(e){cleanup([b]);throw e;}
+            }else{
+                if(a.x!==undefined||a.y!==undefined||a.width||a.height)b.artboardRect=rect;
+                if(a.name)b.name=a.name;
+            }
+        }
+        r=boards[i].artboardRect;
+        return {index:i,name:String(boards[i].name),width:(r[2]-r[0])/scale,height:(r[1]-r[3])/scale};
+    }
+    function makeGuides(d){
+        var n=a.layer||"MCP Guides",l=layerByName(d,n),old=d.activeLayer,b=boardRect(d);
+        var added=[],newLayer=false,i,t,x,y,ids;
+        function add(start,end){
+            t=l.pathItems.add();added.push(t);
+            t.setEntirePath([start,end]);
+            t.filled=false;t.stroked=false;t.guides=true;
+        }
+        try{
+            if(!l){l=d.layers.add();newLayer=true;l.name=n;}
+            writableLayer(l);
+            d.activeLayer=l;
+            for(i=0;a.x&&i<a.x.length;i++){
+                x=b[0]+a.x[i]*scale;add([x,b[1]],[x,b[3]]);
+            }
+            for(i=0;a.y&&i<a.y.length;i++){
+                y=b[1]-a.y[i]*scale;add([b[0],y],[b[2],y]);
+            }
+            // Read the final IDs after Illustrator has committed guide conversion.
+            // A transient path ID can otherwise be returned before the first redraw.
+            app.redraw();
+            ids=idsOf(added);
+            for(i=0;i<ids.length;i++){
+                t=findItem(d,ids[i],false);
+                if(!t.guides||t.pathPoints.length!==2||String(t.layer.name)!==n)
+                    fail("Illustrator did not retain guide "+(i+1)+" on its target layer.");
+            }
+            return {ids:ids,layer:n};
+        }catch(e){
+            cleanup(added);if(newLayer)cleanup([l]);throw e;
+        }finally{try{if(old)d.activeLayer=old;}catch(ignore){}}
+    }
+    function arrange(d){
+        var t=findItem(d,a.id,true),l;
+        if((a.layer||a.order)&&((itemType(t)==="path"&&t.clipping)||(t.parent.typename==="GroupItem"&&t.parent.clipped)))
+            fail("Release the mask before changing the stacking order of its contents.");
+        if(a.layer){
+            l=writableLayer(layerByName(d,a.layer));
+            t.move(l,ElementPlacement.PLACEATBEGINNING);
+        }
+        if(a.order==="front")t.zOrder(ZOrderMethod.BRINGTOFRONT);
+        if(a.order==="back")t.zOrder(ZOrderMethod.SENDTOBACK);
+        if(a.order==="forward")t.zOrder(ZOrderMethod.BRINGFORWARD);
+        if(a.order==="backward")t.zOrder(ZOrderMethod.SENDBACKWARD);
+        if(a.name)t.name=a.name;
+        return {id:idOf(t),name:String(t.name||""),layer:String(t.layer.name)};
+    }
+    function selectItems(d){
+        var ts=a.ids?targets(d,a.ids):[],i;
+        if(a.action!=="add")d.selection=null;
+        for(i=0;i<ts.length;i++)ts[i].selected=true;
+        return {ids:idsOf(ts),selectionCount:d.selection?d.selection.length:0};
+    }
+    function siblings(ts){
+        var parent=ts[0].parent,i;
+        if(parent.typename!=="Layer"&&parent.typename!=="GroupItem")fail("Select siblings on a layer or in a group.");
+        if(parent.typename==="GroupItem"&&parent.clipped)fail("Release the existing mask first.");
+        for(i=0;i<ts.length;i++){
+            if(ts[i].parent!==parent)fail("Choose objects in the same layer or group.");
+            if(itemType(ts[i])==="path"&&ts[i].clipping)fail("Release the existing mask first.");
+        }
+        return parent;
+    }
+    function makeCompound(d){
+        var ts=targets(d,a.ids),parent=siblings(ts),i,c,p;
+        for(i=0;i<ts.length;i++)if(itemType(ts[i])!=="path"||!ts[i].closed)fail("Compound shapes require closed paths.");
+        c=parent.compoundPathItems.add();
+        try{
+            for(i=0;i<ts.length;i++){
+                p=ts[i].duplicate(c,ElementPlacement.PLACEATEND);
+                p.evenodd=true;
+            }
+            if(c.pathItems.length!==ts.length)fail("Illustrator did not create the expected compound paths.");
+            if(a.name)c.name=a.name;
+            shift(c,a.dx||0,a.dy||0);
+            return {id:idOf(c),sourceIds:idsOf(ts),components:c.pathItems.length};
+        }catch(e){cleanup([c]);throw e;}
+    }
+    function stackOrder(parent,ts){
+        var out=[],n=parent.pageItems.length,i,j,t;
+        for(i=0;i<n&&out.length<ts.length;i++){
+            t=parent.pageItems[i];
+            for(j=0;j<ts.length;j++)if(String(t.uuid)===String(ts[j].uuid)){out.push(ts[j]);break;}
+        }
+        if(out.length!==ts.length)fail("Unable to determine the selected stacking order.");
+        return out;
+    }
+    function makeGroup(d,clip){
+        var ts=targets(d,a.ids),mask=null,parent,order,g,i,oldFill,oldStroke;
+        if(clip){
+            mask=findItem(d,a.maskId,true);
+            if(itemType(mask)!=="path"||!mask.closed)fail("A closed path is required for the mask.");
+            oldFill=mask.filled;oldStroke=mask.stroked;
+            ts.push(mask);
+        }
+        parent=siblings(ts);order=stackOrder(parent,ts);
+        g=parent.groupItems.add();
+        try{
+            if(a.name)g.name=a.name;
+            g.move(order[0],ElementPlacement.PLACEBEFORE);
+            for(i=0;i<order.length;i++)if(!clip||idOf(order[i])!==a.maskId)
+                order[i].move(g,ElementPlacement.PLACEATEND);
+            if(clip){
+                mask.move(g,ElementPlacement.PLACEATBEGINNING);
+                mask.filled=false;mask.stroked=false;
+                mask.clipping=true;g.clipped=true;
+            }
+            return {id:idOf(g),ids:idsOf(ts),clipped:!!g.clipped};
+        }catch(e){
+            // Only remove an empty container; never delete source items on a failed move.
+            try{
+                if(clip){g.clipped=false;mask.clipping=false;mask.filled=oldFill;mask.stroked=oldStroke;}
+                for(i=0;i<order.length;i++)if(order[i].parent===g)order[i].move(g,ElementPlacement.PLACEBEFORE);
+                if(g.pageItems.length===0)g.remove();
+            }catch(rollback){fail("Group failed. Inspect the artwork before retrying. "+e.message);}
+            throw e;
+        }
+    }
+    function dissolve(d,clip){
+        var g=findItem(d,a.id,true),ts=[],i,t,mask=null,summary;
+        if(itemType(g)!=="group")fail("Choose a group.");
+        summary=groupMembers(d,g);
+        if(summary.clipped!==clip)fail(clip?"Choose a clipping group.":"Choose an ordinary group.");
+        for(i=0;i<summary.members.length;i++){
+            t=summary.members[i];
+            if(t.hidden||t.locked)fail("Unlock and show the children first.");
+            if(itemType(t)==="path"&&t.clipping)mask=t;
+            ts.push(t);
+        }
+        if(clip){
+            if(!mask)fail("Only a single path clipping mask can be released.");
+            g.clipped=false;
+            if(mask.clipping)mask.clipping=false;
+            return {id:idOf(g),maskId:idOf(mask),clipped:!!g.clipped,ids:idsOf(ts)};
+        }
+        if(!ts.length)fail("Group is empty.");
+        for(i=0;i<ts.length;i++)ts[i].move(g,ElementPlacement.PLACEBEFORE);
+        if(g.pageItems.length===0)g.remove();
+        return {ids:idsOf(ts)};
+    }
+    function structure(d){
+        if(key==="layer")return manageLayer(d);
+        if(key==="artboard")return manageArtboard(d);
+        if(key==="guides")return makeGuides(d);
+        if(key==="arrange")return arrange(d);
+        if(key==="select")return selectItems(d);
+        if(key==="compound_path")return makeCompound(d);
+        if(key==="group"||key==="clip")return a.action==="create"?makeGroup(d,key==="clip"):dissolve(d,key==="clip");
+        fail("Unknown operation.");
+    }

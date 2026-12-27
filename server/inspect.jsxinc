@@ -1,0 +1,220 @@
+    function inspect(d){
+        var o={name:d.name,saved:d.saved,colorMode:d.documentColorSpace===DocumentColorSpace.CMYK?"CMYK":"RGB",
+            layerCount:d.layers.length,objectCount:d.pageItems.length,pathCount:d.pathItems.length,
+            textCount:d.textFrames.length,artboardCount:d.artboards.length,
+            activeArtboard:d.artboards.getActiveArtboardIndex(),artboards:[],layers:[]};
+        var limit=a.limit||40,b,i,l;
+        for(i=0;i<Math.min(limit,d.artboards.length);i++){
+            b=d.artboards[i].artboardRect;
+            o.artboards.push({name:d.artboards[i].name,index:i,xPt:b[0]-d.artboards[0].artboardRect[0],yPt:d.artboards[0].artboardRect[1]-b[1],widthPt:b[2]-b[0],heightPt:b[1]-b[3]});
+        }
+        for(i=0;i<Math.min(limit,d.layers.length);i++){
+            l=d.layers[i];
+            o.layers.push({name:l.name,visible:l.visible,locked:l.locked,objects:l.pageItems.length});
+        }
+        return o;
+    }
+    function colorInfo(c){
+        if(!c)return null;
+        var type=String(c.typename),v={type:type},s,i;
+        if(type==="RGBColor"){
+            v.hex="#";
+            for(i=0;i<3;i++){
+                s=Math.round([c.red,c.green,c.blue][i]).toString(16);
+                v.hex+=("0"+s).slice(-2).toUpperCase();
+            }
+        }else if(type==="CMYKColor")v.cmyk=[c.cyan,c.magenta,c.yellow,c.black];
+        else if(type==="GrayColor")v.gray=c.gray;
+        else if(type==="SpotColor"){v.name=String(c.spot.name);v.tint=c.tint;}
+        else if(type==="GradientColor"){
+            v.name=String(c.gradient.name);v.stops=c.gradient.gradientStops.length;
+            v.kind=c.gradient.type===GradientType.RADIAL?"radial":"linear";
+        }else if(type==="PatternColor")v.name=String(c.pattern.name);
+        return v;
+    }
+    function names(d){
+        var fonts=key==="fonts",all,items=[];
+        if(fonts)all=app.textFonts;
+        else if(key==="swatches")all=d.swatches;
+        else all=d.brushes;
+        var i,p,q=(a.query||"").toLowerCase(),n=0,offset=a.offset||0,limit=a.limit||50,v;
+        for(i=0;i<all.length;i++){
+            p=all[i];v={name:String(p.name)};
+            if(fonts){v.family=String(p.family);v.style=String(p.style);}
+            if(q&&(v.name+" "+(v.family||"")+" "+(v.style||"")).toLowerCase().indexOf(q)<0)continue;
+            if(n++>=offset&&items.length<limit){
+                if(key==="swatches"){try{v.color=colorInfo(p.color);}catch(ignore){v.color=null;}}
+                items.push(v);
+            }
+        }
+        return {items:items,total:n,nextOffset:n>offset+limit?offset+limit:null};
+    }
+    function itemType(t){
+        var type=String(t.typename);
+        if(type==="PathItem")return t.guides?"guide":"path";
+        if(type==="TextFrame"||type==="TextFrameItem")return "text";
+        if(type==="GroupItem")return "group";
+        if(type==="CompoundPathItem")return "compound";
+        return "other";
+    }
+    function findItem(d,id,write){
+        var t=null,par,i,collection,candidate;
+        try{
+            t=d.getPageItemFromUuid(id);
+            if(t&&String(t.uuid)!==id)t=null;
+        }catch(ignore){t=null;}
+        // The UUID index can miss an item immediately after a group change.
+        // Never match by name, index, selection or a different document.
+        if(!t){
+            collection=d.pageItems;
+            for(i=0;i<collection.length;i++){
+                candidate=collection[i];
+                if(String(candidate.uuid)===id){t=candidate;break;}
+            }
+        }
+        if(!t&&!write){
+            collection=d.pathItems;
+            for(i=0;i<collection.length;i++){
+                if(String(collection[i].uuid)===id&&collection[i].guides){t=collection[i];break;}
+            }
+        }
+        if(!t||String(t.uuid)!==id)fail("Object no longer exists in the active artwork: "+id);
+        // A generic UUID lookup can return a host proxy that fails with PARM on
+        // group-specific properties. Rebind through the typed collection.
+        if(t.typename==="GroupItem"||t.typename==="CompoundPathItem"){
+            collection=t.typename==="GroupItem"?d.groupItems:d.compoundPathItems;
+            if(collection)for(i=0;i<collection.length;i++){
+                if(String(collection[i].uuid)===id){t=collection[i];break;}
+            }
+        }
+        if(write){
+            if(t.locked||t.hidden||t.editable===false)fail("Object is locked or hidden: "+id);
+            par=t.parent;
+            while(par&&par.typename!=="Document"){
+                if(par.locked||par.hidden||par.visible===false)fail("Parent is locked or hidden: "+id);
+                if(par.typename==="CompoundPathItem")fail("Target the compound path, not a component: "+id);
+                par=par.parent;
+            }
+            if(itemType(t)==="guide")fail("Select artwork, not a guide.");
+        }
+        return t;
+    }
+    function includesId(ids,id){
+        var i;
+        for(i=0;i<ids.length;i++)if(ids[i]===id)return true;
+        return false;
+    }
+    function targets(d,ids){
+        var ts=[],i,t,p;
+        for(i=0;i<ids.length;i++){
+            t=findItem(d,ids[i],true);
+            p=t.parent;
+            while(p&&p.typename==="GroupItem"){
+                if(includesId(ids,idOf(p)))fail("Select a group or its child, not both.");
+                p=p.parent;
+            }
+            ts.push(t);
+        }
+        return ts;
+    }
+    function bounds(t,b){
+        var box=t.geometricBounds;
+        if(!box||box.length!==4)fail("Missing geometric bounds.");
+        var x=(box[0]-b[0])/scale,y=(b[1]-box[1])/scale,w=(box[2]-box[0])/scale,h=(box[1]-box[3])/scale;
+        return {x:x,y:y,width:w,height:h,cx:x+w/2,cy:y+h/2};
+    }
+    function groupMembers(d,g){
+        var members=[],items,i,p,t,clipped=false;
+        try{
+            items=g.pageItems;
+            for(i=0;i<items.length;i++){
+                t=items[i];
+                if(t.parent&&String(t.parent.uuid)===idOf(g))members.push(t);
+            }
+        }catch(badProxy){
+            members=[];items=d.pageItems;
+            for(i=0;i<items.length;i++){
+                t=items[i];p=t.parent;
+                if(p&&p.typename==="GroupItem"&&String(p.uuid)===idOf(g))members.push(t);
+            }
+        }
+        try{clipped=!!g.clipped;}catch(badClipFlag){
+            for(i=0;i<members.length;i++){
+                t=members[i];
+                if(t.typename==="PathItem"&&t.clipping){clipped=true;break;}
+            }
+            if(!members.length)fail("Cannot read the clipping group from Illustrator.");
+        }
+        return {members:members,clipped:clipped};
+    }
+    function objectInfo(t,b,d){
+        var p=t.parent,v={id:idOf(t),name:String(t.name||""),kind:itemType(t),type:String(t.typename),
+            layer:String(t.layer.name),hidden:!!t.hidden,locked:!!t.locked,selected:!!t.selected,
+            opacity:t.opacity,bounds:bounds(t,b)},st;
+        if(p&&(p.typename==="GroupItem"||p.typename==="CompoundPathItem"))v.parentId=idOf(p);
+        if(v.kind==="path"||v.kind==="guide"){
+            v.closed=!!t.closed;v.anchors=t.pathPoints.length;v.clipping=!!t.clipping;
+            v.fill=t.filled?colorInfo(t.fillColor):null;
+            v.stroke=t.stroked?colorInfo(t.strokeColor):null;
+            if(t.stroked)v.strokeWidth=t.strokeWidth/scale;
+        }else if(v.kind==="group"){
+            var summary=groupMembers(d,t);
+            v.clipped=summary.clipped;
+            v.children=summary.members.length;
+        }else if(v.kind==="text"){
+            if(a.includeText)v.text=String(t.contents).slice(0,3000);
+            try{
+                st=t.textRange.characterAttributes;
+                if(st.textFont)v.font=String(st.textFont.name);
+                if(typeof st.size==="number")v.fontSize=st.size/scale;
+                if(typeof st.tracking==="number")v.tracking=st.tracking;
+                if(typeof st.leading==="number")v.leading=st.leading/scale;
+                if(st.fillColor)v.fill=colorInfo(st.fillColor);
+            }catch(mixed){}
+        }else if(v.kind==="compound")v.children=t.pathItems.length;
+        return v;
+    }
+    function objects(d){
+        var items=[],q=(a.query||"").toLowerCase(),i,n=0,offset=a.offset||0,limit=a.limit||50;
+        var b=boardRect(d),total=a.ids?a.ids.length:d.pageItems.length,t;
+        for(i=0;i<total;i++){
+            t=a.ids?findItem(d,a.ids[i],false):d.pageItems[i];
+            if(a.selectedOnly&&!t.selected)continue;
+            if(a.layer&&String(t.layer.name)!==a.layer)continue;
+            if(q&&String(t.name||"").toLowerCase().indexOf(q)<0)continue;
+            if(a.kind&&a.kind!==itemType(t))continue;
+            if(n++>=offset&&items.length<limit)items.push(objectInfo(t,b,d));
+        }
+        return {items:items,total:n,nextOffset:n>offset+limit?offset+limit:null,units:a.units,activeArtboard:boardIndex(d)};
+    }
+    function preflight(d){
+        var minPt=a.minStrokePt||0.25,limit=a.limit||12;
+        var result={colorMode:d.documentColorSpace===DocumentColorSpace.CMYK?"CMYK":"RGB",
+            artboards:d.artboards.length,objects:d.pageItems.length,minStrokePt:minPt,fonts:[],mixedOrUnavailableFonts:0};
+        var categories=["liveText","thinStrokes","filledOpenPaths","hidden","placed","raster","guides"];
+        var i,j,t,kind,font,known,cat;
+        for(i=0;i<categories.length;i++)result[categories[i]]={count:0,ids:[]};
+        function mark(category,obj){
+            var c=result[category];c.count++;
+            if(c.ids.length<limit)c.ids.push(idOf(obj));
+        }
+        for(i=0;i<d.pageItems.length;i++){
+            t=d.pageItems[i];kind=itemType(t);
+            if(t.hidden||!t.layer.visible)mark("hidden",t);
+            if(kind==="guide")mark("guides",t);
+            if(kind==="text"){
+                mark("liveText",t);
+                try{
+                    font=String(t.textRange.characterAttributes.textFont.name);
+                    known=false;
+                    for(j=0;j<result.fonts.length;j++)if(font===result.fonts[j])known=true;
+                    if(!known&&result.fonts.length<100)result.fonts.push(font);
+                }catch(noFont){result.mixedOrUnavailableFonts++;}
+            }else if(kind==="path"){
+                if(t.stroked&&t.strokeWidth<minPt)mark("thinStrokes",t);
+                if(t.filled&&!t.closed)mark("filledOpenPaths",t);
+            }else if(t.typename==="PlacedItem")mark("placed",t);
+            else if(t.typename==="RasterItem")mark("raster",t);
+        }
+        return result;
+    }

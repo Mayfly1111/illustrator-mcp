@@ -1,0 +1,3013 @@
+[
+  {
+    "name": "illustrator_status",
+    "description": "Check installation and live Illustrator connection without starting Illustrator.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_launch",
+    "description": "Connect to desktop Illustrator, launching the application if needed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_document",
+    "description": "Read active document, artboard dimensions in pt, layers and object counts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_fonts",
+    "description": "Search Illustrator fonts. Use the returned PostScript name in font.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_brushes",
+    "description": "List named brushes in the active document. Presets vary by document.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_swatches",
+    "description": "Search document swatches by name and inspect RGB, CMYK, spot and gradient colors.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_objects",
+    "description": "Find object UUIDs, names, type, parent, selection, bounds and basic appearance. Optional handle verifies artwork. Filter by exact layer, type, id list or name substring. Text contents are opt-in. Bounds are relative to the active artboard.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "path",
+            "text",
+            "group",
+            "compound",
+            "guide",
+            "other"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "selectedOnly": {
+          "type": "boolean"
+        },
+        "includeText": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_path_info",
+    "description": "Read editable path anchors, absolute incoming/outgoing handles, point type and closed state. Indices are zero based; offset and limit page large paths.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_preflight",
+    "description": "Inspect a document for live text and fonts, thin strokes, open filled paths, hidden items, linked and raster artwork. Counts and sampled UUIDs only. Specify minStrokePt in points.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "minStrokePt": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_compose",
+    "description": "Create a NEW editable Illustrator document and return handle, ordered object IDs and PNG preview. Layers follow first occurrence from back to front. Coordinates start at artboard top left, right/down in mm (default) or pt. Angles clockwise from right. Shapes use top-left x,y and width,height. Point text uses x,y baseline, text, fontSize. Path knots have absolute anchor,left,right [x,y]. Use from/to for lines, cx,cy,radius plus sides for polygons, points and innerRadius for stars, sweep for arcs, turns and endRadius for spirals. Fill/stroke #RRGGBB or gradient stops with increasing at 0-100. Supply stroke for dashes. Tracking in 1/1000 em. Native areaText uses a rectangle, pathText uses knots. Named brushes and swatches must exist in this document.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8000
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "path",
+                  "rect",
+                  "ellipse",
+                  "text",
+                  "line",
+                  "polygon",
+                  "star",
+                  "arc",
+                  "spiral",
+                  "areaText",
+                  "pathText"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fill": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "gradient": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "linear",
+                      "radial"
+                    ]
+                  },
+                  "stops": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "color": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 7,
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2,
+                    "maxItems": 16
+                  }
+                },
+                "required": [
+                  "type",
+                  "stops"
+                ],
+                "additionalProperties": false
+              },
+              "fillSwatch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "stroke": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "strokeSwatch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 1000
+              },
+              "brush": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "cap": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "butt",
+                  "square"
+                ]
+              },
+              "join": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "miter",
+                  "bevel"
+                ]
+              },
+              "dashes": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 1000
+                },
+                "minItems": 0,
+                "maxItems": 6
+              },
+              "dashOffset": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              "font": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "fontSize": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1500
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "leading": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000
+              },
+              "tracking": {
+                "type": "integer",
+                "minimum": -1000,
+                "maximum": 10000
+              },
+              "x": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "y": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8000
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8000
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "knots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "anchor": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "left": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "right": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "smooth": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "anchor"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 1200
+              },
+              "closed": {
+                "type": "boolean"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "to": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "cx": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "cy": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "sides": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 128
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 128
+              },
+              "innerRadius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 8000
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "startAngle": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "sweep": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "turns": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 30
+              },
+              "endRadius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 8000
+              },
+              "clockwise": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 500
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "colorMode": {
+          "type": "string",
+          "enum": [
+            "RGB",
+            "CMYK"
+          ]
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_preview",
+    "description": "Preview current artboard as PNG. Use the composition handle before exporting edited artwork.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_export",
+    "description": "Export a previewed MCP composition to a new file. PNG uses the active artboard. SVG, AI and PDF use the document. PDF and AI use Save As, changing the associated file. Save AI last.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "pdf",
+            "png",
+            "svg"
+          ]
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        }
+      },
+      "required": [
+        "handle",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_svg",
+    "description": "Create a layered SVG locally without starting Illustrator. Native brush, swatch and areaText need desktop Illustrator. Coordinates start at artboard top left, right/down in mm (default) or pt. Angles clockwise from right. Shapes use top-left x,y and width,height. Point text uses x,y baseline, text, fontSize. Path knots have absolute anchor,left,right [x,y]. Use from/to for lines, cx,cy,radius plus sides for polygons, points and innerRadius for stars, sweep for arcs, turns and endRadius for spirals. Fill/stroke #RRGGBB or gradient stops with increasing at 0-100. Supply stroke for dashes. Tracking in 1/1000 em. Path text uses knots.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8000
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "path",
+                  "rect",
+                  "ellipse",
+                  "text",
+                  "line",
+                  "polygon",
+                  "star",
+                  "arc",
+                  "spiral",
+                  "areaText",
+                  "pathText"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fill": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "gradient": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "linear",
+                      "radial"
+                    ]
+                  },
+                  "stops": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "color": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 7,
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2,
+                    "maxItems": 16
+                  }
+                },
+                "required": [
+                  "type",
+                  "stops"
+                ],
+                "additionalProperties": false
+              },
+              "fillSwatch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "stroke": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "strokeSwatch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 1000
+              },
+              "brush": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "cap": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "butt",
+                  "square"
+                ]
+              },
+              "join": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "miter",
+                  "bevel"
+                ]
+              },
+              "dashes": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 1000
+                },
+                "minItems": 0,
+                "maxItems": 6
+              },
+              "dashOffset": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              "font": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "fontSize": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1500
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "leading": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000
+              },
+              "tracking": {
+                "type": "integer",
+                "minimum": -1000,
+                "maximum": 10000
+              },
+              "x": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "y": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8000
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8000
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "knots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "anchor": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "left": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "right": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "smooth": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "anchor"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 1200
+              },
+              "closed": {
+                "type": "boolean"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "to": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "cx": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "cy": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "sides": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 128
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 128
+              },
+              "innerRadius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 8000
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "startAngle": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "sweep": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "turns": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 30
+              },
+              "endRadius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 8000
+              },
+              "clockwise": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_add",
+    "description": "Append objects to named layers, creating missing layers. Returns ordered object IDs. Coordinates start at artboard top left, right/down in mm (default) or pt. Angles clockwise from right. Shapes use top-left x,y and width,height. Point text uses x,y baseline, text, fontSize. Path knots have absolute anchor,left,right [x,y]. Use from/to for lines, cx,cy,radius plus sides for polygons, points and innerRadius for stars, sweep for arcs, turns and endRadius for spirals. Fill/stroke #RRGGBB or gradient stops with increasing at 0-100. Supply stroke for dashes. Tracking in 1/1000 em. Native areaText uses a rectangle, pathText uses knots. Named brushes and swatches must exist in this document. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "path",
+                  "rect",
+                  "ellipse",
+                  "text",
+                  "line",
+                  "polygon",
+                  "star",
+                  "arc",
+                  "spiral",
+                  "areaText",
+                  "pathText"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fill": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "gradient": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "linear",
+                      "radial"
+                    ]
+                  },
+                  "stops": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "color": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 7,
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2,
+                    "maxItems": 16
+                  }
+                },
+                "required": [
+                  "type",
+                  "stops"
+                ],
+                "additionalProperties": false
+              },
+              "fillSwatch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "stroke": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "strokeSwatch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 1000
+              },
+              "brush": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "cap": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "butt",
+                  "square"
+                ]
+              },
+              "join": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "miter",
+                  "bevel"
+                ]
+              },
+              "dashes": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 1000
+                },
+                "minItems": 0,
+                "maxItems": 6
+              },
+              "dashOffset": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              "font": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "fontSize": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1500
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "leading": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000
+              },
+              "tracking": {
+                "type": "integer",
+                "minimum": -1000,
+                "maximum": 10000
+              },
+              "x": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "y": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8000
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8000
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "knots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "anchor": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "left": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "right": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -16300,
+                        "maximum": 16300
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "smooth": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "anchor"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 1200
+              },
+              "closed": {
+                "type": "boolean"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "to": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "cx": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "cy": {
+                "type": "number",
+                "minimum": -16300,
+                "maximum": 16300
+              },
+              "sides": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 128
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 128
+              },
+              "innerRadius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 8000
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "startAngle": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "sweep": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "turns": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 30
+              },
+              "endRadius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 8000
+              },
+              "clockwise": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "handle",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_edit_path",
+    "description": "Edit one path. set moves an anchor with its handles unless explicitly supplied. split inserts an anchor on segment index at parameter t (default .5), preserving the cubic curve. remove uses a zero-based anchor index. replace accepts full knots. reverse swaps handles. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "set",
+            "split",
+            "remove",
+            "replace",
+            "reverse",
+            "open",
+            "close"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1199
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.9999
+        },
+        "anchor": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -16300,
+            "maximum": 16300
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "left": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -16300,
+            "maximum": 16300
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "right": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -16300,
+            "maximum": 16300
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "smooth": {
+          "type": "boolean"
+        },
+        "knots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "anchor": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "left": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "right": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16300,
+                  "maximum": 16300
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "smooth": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "anchor"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 1200
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "handle",
+        "id",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_style",
+    "description": "Restyle paths in place. Use one fill source and one stroke source; clearFill or clearStroke removes it. Empty dashes means solid. Gradient positions at 0..100, first 0 and last 100. Opacity alone also applies to text and groups. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fill": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "gradient": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "radial"
+              ]
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "color": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 7,
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "at",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2,
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "type",
+            "stops"
+          ],
+          "additionalProperties": false
+        },
+        "fillSwatch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "stroke": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "strokeSwatch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000
+        },
+        "brush": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "cap": {
+          "type": "string",
+          "enum": [
+            "round",
+            "butt",
+            "square"
+          ]
+        },
+        "join": {
+          "type": "string",
+          "enum": [
+            "round",
+            "miter",
+            "bevel"
+          ]
+        },
+        "dashes": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1000
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "dashOffset": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "clearFill": {
+          "type": "boolean"
+        },
+        "clearStroke": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "handle",
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_edit_text",
+    "description": "Edit live text, font, size, alignment, leading and fill. Tracking uses thousandths of an em. Preserve omitted attributes. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "font": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1500
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "leading": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 2000
+        },
+        "tracking": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 10000
+        },
+        "fill": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "handle",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_outline_text",
+    "description": "Create an outlined duplicate of live text, optionally shifted by dx,dy. Original stays editable. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "dx": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "dy": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "handle",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_transform",
+    "description": "Scale each item around its own center, optionally mirror it, rotate clockwise, then move by dx,dy. Percent scale; scaleY defaults to scaleX. Use copy:true to keep originals. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "dx": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "dy": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "scaleX": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5000
+        },
+        "scaleY": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5000
+        },
+        "rotate": {
+          "type": "number",
+          "minimum": -3600,
+          "maximum": 3600
+        },
+        "mirror": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "both"
+          ]
+        },
+        "scaleStrokes": {
+          "type": "boolean"
+        },
+        "copy": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "handle",
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_repeat",
+    "description": "Duplicate a motif of one or more objects. Grid uses rows,columns and signed origin pitches stepX/stepY. Radial uses center [x,y],count and optional angleStep (default 360/count), rotateCopies (default true). Counts include original. Max 500 new items. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "grid",
+            "radial"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 501
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 501
+        },
+        "stepX": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "stepY": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "center": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -16300,
+            "maximum": 16300
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 501
+        },
+        "angleStep": {
+          "type": "number",
+          "minimum": -3600,
+          "maximum": 3600
+        },
+        "rotateCopies": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "handle",
+        "ids",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_align",
+    "description": "Align geometric bounds to the selection, active artboard or a fixed keyId in ids. Set horizontal and/or vertical. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "relativeTo": {
+          "type": "string",
+          "enum": [
+            "selection",
+            "artboard",
+            "key"
+          ]
+        },
+        "keyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "horizontal": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "vertical": {
+          "type": "string",
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        }
+      },
+      "required": [
+        "handle",
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_distribute",
+    "description": "Distribute items along an axis in geometric order. Equal gaps by default, or equal centers. Omit gap to keep endpoints fixed. A specified gap anchors the first item. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "x",
+            "y"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "gaps",
+            "centers"
+          ]
+        },
+        "gap": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        }
+      },
+      "required": [
+        "handle",
+        "ids",
+        "axis"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_group",
+    "description": "Group sibling items from ids in stacking order, or ungroup one ordinary group by id. Use clip to release masks. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "create",
+            "ungroup"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "handle",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_clip",
+    "description": "Create a clipping group with a closed path maskId and sibling content ids. The mask loses fill and stroke. Release by group id to retain a regular group and unpainted path. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "create",
+            "release"
+          ]
+        },
+        "maskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "handle",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_compound_path",
+    "description": "Build an even-odd compound shape from copies of closed sibling paths. Uses the first path appearance. Original objects remain. Offset via dx,dy. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "dx": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "dy": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "handle",
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_arrange",
+    "description": "Rename an item, move it into an existing unlocked top-level layer and/or change stacking order inside its parent. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_{}-]+$",
+          "description": "Illustrator UUID returned as id by compose, add or objects."
+        },
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "front",
+            "back",
+            "forward",
+            "backward"
+          ]
+        }
+      },
+      "required": [
+        "handle",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_select",
+    "description": "Set the Illustrator selection by object UUID. Use action clear with no ids to deselect. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "replace",
+            "add",
+            "clear"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_{}-]+$",
+            "description": "Illustrator UUID returned as id by compose, add or objects."
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "handle",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_layer",
+    "description": "Create a uniquely named top-level layer or update a top-level layer by exact name. Supports rename, visible and locked. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "create",
+            "update"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "rename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "handle",
+        "action",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_artboard",
+    "description": "Add, update or activate an artboard. Zero-based index for update/activate. x,y are relative to the FIRST artboard. Resizing leaves objects in place. A new board becomes active. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "add",
+            "update",
+            "activate"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "x": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "y": {
+          "type": "number",
+          "minimum": -16300,
+          "maximum": 16300
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8000
+        }
+      },
+      "required": [
+        "handle",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_guides",
+    "description": "Create native guides spanning the current artboard on a named layer (default MCP Guides). x gives vertical positions, y horizontal positions. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "x": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -16300,
+            "maximum": 16300
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "y": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -16300,
+            "maximum": 16300
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "handle"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "illustrator_palette",
+    "description": "Add uniquely named process color swatches. Each swatch needs exactly one of hex (#RRGGBB) or cmyk ([C,M,Y,K], 0-100). Refer to them by fillSwatch or strokeSwatch. Requires the active composition handle. Units default to its original units. Set preview:true to refresh PNG for export.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Session handle from illustrator_compose for the active new document."
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "pt"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "maxSide": {
+          "type": "integer",
+          "minimum": 128,
+          "maximum": 2048
+        },
+        "swatches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "hex": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7,
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "cmyk": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "handle",
+        "swatches"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  }
+]

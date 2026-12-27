@@ -1,0 +1,117 @@
+    function shift(t,x,y){
+        if(x||y)t.translate(x*scale,-y*scale,true,true,true,true);
+    }
+    function affine(t,sx,sy,angle,scaleStroke){
+        // Illustrator 29.3.1 multiplied every stroke in a 180-degree group by
+        // 100 with transform(matrix,...,100). Keep stroke scaling out of rotation.
+        var weight=scaleStroke?Math.sqrt(Math.abs(sx*sy)):100;
+        if(sx!==100||sy!==100)t.resize(sx,sy,true,true,true,true,weight,Transformation.CENTER);
+        if(angle%360!==0)t.rotate(-(angle%360),true,true,true,true,Transformation.CENTER);
+    }
+    function unionBox(bs){
+        var x=bs[0].x,y=bs[0].y,r=x+bs[0].width,b=y+bs[0].height,i,v;
+        for(i=1;i<bs.length;i++){
+            v=bs[i];x=Math.min(x,v.x);y=Math.min(y,v.y);
+            r=Math.max(r,v.x+v.width);b=Math.max(b,v.y+v.height);
+        }
+        return {x:x,y:y,width:r-x,height:b-y,cx:(r+x)/2,cy:(b+y)/2};
+    }
+    function alignPlan(bs,rect){
+        var ref=unionBox(bs),i,b,dx,dy,out=[];
+        if(a.relativeTo==="artboard"){
+            ref={x:0,y:0,width:(rect[2]-rect[0])/scale,height:(rect[1]-rect[3])/scale};
+            ref.cx=ref.width/2;ref.cy=ref.height/2;
+        }else if(a.relativeTo==="key"){
+            for(i=0;i<bs.length;i++)if(a.ids[i]===a.keyId)ref=bs[i];
+        }
+        for(i=0;i<bs.length;i++){
+            b=bs[i];dx=0;dy=0;
+            if(a.horizontal==="left")dx=ref.x-b.x;
+            if(a.horizontal==="center")dx=ref.cx-b.cx;
+            if(a.horizontal==="right")dx=ref.x+ref.width-b.x-b.width;
+            if(a.vertical==="top")dy=ref.y-b.y;
+            if(a.vertical==="center")dy=ref.cy-b.cy;
+            if(a.vertical==="bottom")dy=ref.y+ref.height-b.y-b.height;
+            out.push({i:i,x:dx,y:dy});
+        }
+        return out;
+    }
+    function distributePlan(bs){
+        var x=a.axis==="x",centers=a.mode==="centers",n=bs.length,parts=[],sum=0,out=[];
+        var i,b,p,w,gap,cursor,delta;
+        for(i=0;i<n;i++){
+            b=bs[i];w=centers?0:(x?b.width:b.height);
+            p=centers?(x?b.cx:b.cy):(x?b.x:b.y);
+            parts.push({i:i,p:p,w:w});sum+=w;
+        }
+        parts.sort(function(u,v){return u.p-v.p||u.i-v.i;});
+        cursor=parts[0].p;
+        gap=typeof a.gap==="number"?a.gap:(parts[n-1].p+parts[n-1].w-cursor-sum)/(n-1);
+        for(i=0;i<n;i++){
+            delta=cursor-parts[i].p;
+            out.push({i:parts[i].i,x:x?delta:0,y:x?0:delta});
+            cursor+=parts[i].w+gap;
+        }
+        return out;
+    }
+    function runMoves(ts,moves){
+        var i,m,j,failed=false;
+        for(i=0;i<moves.length;i++)if(Math.abs(moves[i].x)>32600||Math.abs(moves[i].y)>32600)fail("Movement exceeds supported range.");
+        try{
+            for(i=0;i<moves.length;i++){
+                m=moves[i];shift(ts[m.i],m.x,m.y);
+            }
+        }catch(e){
+            for(j=i-1;j>=0;j--){m=moves[j];try{shift(ts[m.i],-m.x,-m.y);}catch(ignore){failed=true;}}
+            if(failed)fail("Movement failed and some objects could not be restored. Check the active artwork.");
+            throw e;
+        }
+        return {ids:idsOf(ts)};
+    }
+    function repeatItems(ts,bs){
+        var grid=a.mode==="grid",total=grid?a.rows*a.columns:a.count,all=unionBox(bs);
+        var created=[],i,j,t,deg,rad,dx,dy,p,x,y;
+        try{
+            for(j=1;j<total;j++){
+                deg=grid?0:(a.angleStep||360/total)*j;rad=deg*Math.PI/180;
+                for(i=0;i<ts.length;i++){
+                    if(grid){
+                        dx=(a.stepX||0)*(j%a.columns);dy=(a.stepY||0)*Math.floor(j/a.columns);
+                    }else{
+                        // Keep a multi-object motif together even if it stays upright.
+                        p=a.rotateCopies===false?all:bs[i];
+                        x=p.cx-a.center[0];y=p.cy-a.center[1];
+                        dx=Math.cos(rad)*x-Math.sin(rad)*y-x;
+                        dy=Math.sin(rad)*x+Math.cos(rad)*y-y;
+                    }
+                    t=ts[i].duplicate();created.push(t);
+                    if(!grid&&a.rotateCopies!==false)affine(t,100,100,deg,false);
+                    shift(t,dx,dy);
+                }
+            }
+            return {ids:idsOf(created),sourceIds:idsOf(ts),instances:total};
+        }catch(e){cleanup(created);throw e;}
+    }
+    function layout(d){
+        var ts=targets(d,a.ids),rect=boardRect(d),bs=[],i,sx,sy,t,changed=[],created=[];
+        for(i=0;i<ts.length;i++){
+            if(itemType(ts[i])==="path"&&ts[i].clipping&&(key==="repeat"||a.copy))fail("Do not duplicate a clipping path in place.");
+            bs.push(bounds(ts[i],rect));
+        }
+        if(key==="align")return runMoves(ts,alignPlan(bs,rect));
+        if(key==="distribute")return runMoves(ts,distributePlan(bs));
+        if(key==="repeat")return repeatItems(ts,bs);
+        sx=a.scaleX||100;sy=a.scaleY||sx;
+        if(a.mirror==="horizontal"||a.mirror==="both")sx=-sx;
+        if(a.mirror==="vertical"||a.mirror==="both")sy=-sy;
+        try{
+            for(i=0;i<ts.length;i++){
+                t=ts[i];
+                if(a.copy){t=t.duplicate();created.push(t);}
+                affine(t,sx,sy,a.rotate||0,!!a.scaleStrokes);
+                shift(t,a.dx||0,a.dy||0);
+                changed.push(t);
+            }
+            return {ids:idsOf(changed),copied:!!a.copy};
+        }catch(e){cleanup(created);throw e;}
+    }

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="70mm" height="70mm" viewBox="0 0 70 70">
+  <title>归帆 · Homeward</title>
+  <g id="layer-1" inkscape:groupmode="layer" inkscape:label="01 · Border" aria-label="01 · Border">
+    <title>01 · Border</title>
+    <ellipse id="object-1" aria-label="Brass" fill="#E7B467" cx="35" cy="35" rx="34" ry="34"/>
+    <ellipse id="object-2" aria-label="Outer enamel" fill="#102E40" cx="35" cy="35" rx="33.1" ry="33.1"/>
+    <ellipse id="object-3" aria-label="Fine brass rim" fill="none" stroke="#E7B467" stroke-width="0.23" stroke-linecap="round" stroke-linejoin="round" cx="35" cy="35" rx="31.9" ry="31.9"/>
+    <ellipse id="object-4" aria-label="Celadon sky" fill="#FFF1CA" stroke="#E7B467" stroke-width="0.53" stroke-linecap="round" stroke-linejoin="round" cx="35" cy="31" rx="24" ry="24"/>
+  </g>
+  <g id="layer-2" inkscape:groupmode="layer" inkscape:label="02 · Sun and mountains" aria-label="02 · Sun and mountains">
+    <title>02 · Sun and mountains</title>
+    <ellipse id="object-5" aria-label="Sun" fill="#EE6446" cx="42.6" cy="19.7" rx="6.65" ry="6.65"/>
+    <path id="object-6" aria-label="Distant ridge" fill="#8ACDBC" d="M 11.5 28.5 L 20 23.2 L 26.4 25 L 35.6 17.6 L 44.7 27.4 L 52 22.5 L 58.65 28.7 L 58 32 L 12 32 L 11.5 28.5 Z"/>
+    <path id="object-7" aria-label="West mountain" fill="#187678" d="M 11.3 28.3 L 17 25.8 L 24.7 19.1 L 29 24.9 L 32.1 23.7 L 44.8 32 L 11.4 32 L 11.3 28.3 Z"/>
+    <path id="object-8" aria-label="East mountain" fill="#094959" d="M 30.3 31.9 L 41 25.9 L 45.4 26.8 L 52.2 21.8 L 58.5 26.3 L 58.7 31.9 L 30.3 31.9 Z"/>
+    <path id="object-9" aria-label="Snow line" fill="#FFFEF5" stroke="#FFFEF5" stroke-width="0.047" stroke-linecap="round" stroke-linejoin="round" d="M 17 25.8 L 24.7 19.1 L 29 24.9 L 25.2 22.65 L 24.1 23.9 L 23.1 22.95 L 17 25.8 Z"/>
+    <path id="object-10" aria-label="Western shore" fill="#102E40" d="M 11 31.8 L 11.2 27.8 L 20.6 31.5 L 28 32.8 L 11.6 34.9 L 11 31.8 Z"/>
+    <path id="object-11" aria-label="Pine island" fill="#102E40" d="M 39 32 L 49 29.5 L 53.8 29.9 L 58.8 27.8 L 58.9 32 L 39 32 Z"/>
+  </g>
+  <g id="layer-3" inkscape:groupmode="layer" inkscape:label="03 · Water" aria-label="03 · Water">
+    <title>03 · Water</title>
+    <path id="object-12" aria-label="Lake" fill="#187678" d="M 11.04 31.8 L 58.96 31.8 C 58.5 45 48.2 55 35 55 C 21.8 55 11.45 45 11.04 31.8 Z"/>
+    <path id="object-13" aria-label="Horizon" fill="none" stroke="#E7B467" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" d="M 11.3 31.82 L 58.7 31.82"/>
+    <path id="object-14" aria-label="Current" fill="#094959" d="M 12.24 38.5 C 21.6 44.5 30 42.9 40.6 41.9 C 48 41.1 54.9 42 56.74 40.3 C 53.55 48.9 45.55 54.95 35 54.95 C 23 54.95 12.24 38.5 12.24 38.5 Z"/>
+    <path id="object-15" aria-label="Foreground wave" fill="#102E40" d="M 15.1 44.1 C 25 47.9 30.8 47.9 35.5 47.8 C 40.9 47.8 51 46.05 55.6 43.05 C 52.1 49.6 43.75 55 35 55 C 26.1 55 19.6 51.2 15.1 44.1 Z"/>
+    <path id="object-16" aria-label="Light 0" fill="none" stroke="#FFF1CA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" d="M 38.3 33.5 L 46.9 33.5"/>
+    <path id="object-17" aria-label="Light 1" fill="none" stroke="#FFF1CA" stroke-width="0.47" stroke-linecap="round" stroke-linejoin="round" d="M 41.4 34.95 L 45.6 34.95"/>
+    <path id="object-18" aria-label="Light 2" fill="none" stroke="#FFF1CA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" d="M 38.8 36.35 L 43.2 36.35"/>
+    <path id="object-19" aria-label="Light 3" fill="none" stroke="#E7B467" stroke-width="0.47" stroke-linecap="round" stroke-linejoin="round" d="M 41.6 37.75 L 44.4 37.75"/>
+    <path id="object-20" aria-label="Light 4" fill="none" stroke="#E7B467" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" d="M 39.6 39.3 L 43.6 39.3"/>
+    <path id="object-21" aria-label="Light 5" fill="none" stroke="#E7B467" stroke-width="0.47" stroke-linecap="round" stroke-linejoin="round" d="M 42.35 40.75 L 46.2 40.75"/>
+    <path id="object-22" aria-label="Light 6" fill="none" stroke="#E7B467" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" d="M 43 42.2 L 45.4 42.2"/>
+    <path id="object-23" aria-label="Light 7" fill="none" stroke="#E7B467" stroke-width="0.47" stroke-linecap="round" stroke-linejoin="round" d="M 40.6 43.55 L 43.7 43.55"/>
+    <path id="object-24" aria-label="Light 8" fill="none" stroke="#E7B467" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" d="M 41.7 45.05 L 42.6 45.05"/>
+    <path id="object-25" aria-label="Ripple 0" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 14 34.6 L 21 34.6"/>
+    <path id="object-26" aria-label="Ripple 1" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 16.1 36.5 L 24.5 36.5"/>
+    <path id="object-27" aria-label="Ripple 2" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 47.1 36.1 L 54 36.1"/>
+    <path id="object-28" aria-label="Ripple 3" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 21 43.3 L 33 43.3"/>
+    <path id="object-29" aria-label="Ripple 4" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 25.8 45.3 L 37 45.3"/>
+    <path id="object-30" aria-label="Ripple 5" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 38.7 47.55 L 49.8 47.55"/>
+    <path id="object-31" aria-label="Ripple 6" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 32 49.45 L 37.1 49.45"/>
+    <path id="object-32" aria-label="Ripple 7" fill="none" stroke="#8ACDBC" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 34 51.45 L 39 51.45"/>
+  </g>
+  <g id="layer-4" inkscape:groupmode="layer" inkscape:label="04 · Sail" aria-label="04 · Sail">
+    <title>04 · Sail</title>
+    <path id="object-33" aria-label="Sail" fill="#FFF1CA" stroke="#102E40" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round" d="M 29.9 37.18 C 32 34.7 33.1 29.3 33.3 26.05 L 33.3 37.18 L 29.9 37.18 Z"/>
+    <path id="object-34" aria-label="Jib" fill="#E7B467" stroke="#102E40" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round" d="M 34 28.4 C 34 28.4 35.2 33.9 38.35 37.18 L 34 37.18 L 34 28.4 Z"/>
+    <path id="object-35" aria-label="Boat" fill="#EE6446" stroke="#102E40" stroke-width="0.37" stroke-linecap="round" stroke-linejoin="round" d="M 28.55 37.88 L 39.5 37.88 L 37.5 39.85 L 31.1 39.85 L 28.55 37.88 Z"/>
+    <path id="object-36" aria-label="Keel" fill="none" stroke="#E7B467" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" d="M 29.2 38.05 L 38.8 38.05"/>
+    <path id="object-37" aria-label="Flag" fill="#EE6446" d="M 33.55 25.95 L 30.72 25.36 L 33.55 24.64 L 33.55 25.95 Z"/>
+  </g>
+  <g id="layer-5" inkscape:groupmode="layer" inkscape:label="05 · Gulls and gold" aria-label="05 · Gulls and gold">
+    <title>05 · Gulls and gold</title>
+    <path id="object-38" aria-label="Gull 0" fill="none" stroke="#102E40" stroke-width="0.37079999999999996" stroke-linecap="round" stroke-linejoin="round" d="M 21.076 13.26 C 22.112 13.26 22.3858 13.5042 23 14.2368 C 23.3256 13.3414 24.332 12.964 24.924 12.853"/>
+    <path id="object-39" aria-label="Gull 1" fill="none" stroke="#102E40" stroke-width="0.48" stroke-linecap="round" stroke-linejoin="round" d="M 25.4 15.350000000000001 C 26.8 15.350000000000001 27.17 15.680000000000001 28 16.67 C 28.44 15.46 29.8 14.950000000000001 30.6 14.8"/>
+    <path id="object-40" aria-label="Gull 2" fill="none" stroke="#102E40" stroke-width="0.2658" stroke-linecap="round" stroke-linejoin="round" d="M 30.726 11.86 C 31.412 11.86 31.5933 12.0217 32 12.5068 C 32.2156 11.9139 32.882 11.664 33.274 11.5905"/>
+    <ellipse id="object-41" aria-label="Medallion rim" fill="none" stroke="#E7B467" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" cx="35" cy="31" rx="24" ry="24"/>
+    <path id="object-42" aria-label="Star 0" fill="#E7B467" d="M 20.8 57.25 L 21.14 58.34 L 22.150000000000002 58.65 L 21.14 59 L 20.8 60.1 L 20.46 59 L 19.45 58.65 L 20.46 58.34 L 20.8 57.25 Z"/>
+    <path id="object-43" aria-label="Star 1" fill="#E7B467" d="M 49.2 57.25 L 49.540000000000006 58.34 L 50.550000000000004 58.65 L 49.540000000000006 59 L 49.2 60.1 L 48.86 59 L 47.85 58.65 L 48.86 58.34 L 49.2 57.25 Z"/>
+    <ellipse id="object-44" aria-label="Rivet 0-0" fill="#E7B467" cx="7.69" cy="25" rx="0.23" ry="0.23"/>
+    <ellipse id="object-45" aria-label="Rivet 0-1" fill="#E7B467" cx="7.328888888888889" cy="27" rx="0.23" ry="0.23"/>
+    <ellipse id="object-46" aria-label="Rivet 0-2" fill="#E7B467" cx="7.112222222222222" cy="29" rx="0.23" ry="0.23"/>
+    <ellipse id="object-47" aria-label="Rivet 0-3" fill="#E7B467" cx="7.040000000000001" cy="31" rx="0.48" ry="0.48"/>
+    <ellipse id="object-48" aria-label="Rivet 0-4" fill="#E7B467" cx="7.112222222222222" cy="33" rx="0.23" ry="0.23"/>
+    <ellipse id="object-49" aria-label="Rivet 0-5" fill="#E7B467" cx="7.328888888888889" cy="35" rx="0.23" ry="0.23"/>
+    <ellipse id="object-50" aria-label="Rivet 0-6" fill="#E7B467" cx="7.69" cy="37" rx="0.23" ry="0.23"/>
+    <ellipse id="object-51" aria-label="Rivet 1-0" fill="#E7B467" cx="62.31" cy="25" rx="0.23" ry="0.23"/>
+    <ellipse id="object-52" aria-label="Rivet 1-1" fill="#E7B467" cx="62.67111111111111" cy="27" rx="0.23" ry="0.23"/>
+    <ellipse id="object-53" aria-label="Rivet 1-2" fill="#E7B467" cx="62.88777777777778" cy="29" rx="0.23" ry="0.23"/>
+    <ellipse id="object-54" aria-label="Rivet 1-3" fill="#E7B467" cx="62.96" cy="31" rx="0.48" ry="0.48"/>
+    <ellipse id="object-55" aria-label="Rivet 1-4" fill="#E7B467" cx="62.88777777777778" cy="33" rx="0.23" ry="0.23"/>
+    <ellipse id="object-56" aria-label="Rivet 1-5" fill="#E7B467" cx="62.67111111111111" cy="35" rx="0.23" ry="0.23"/>
+    <ellipse id="object-57" aria-label="Rivet 1-6" fill="#E7B467" cx="62.31" cy="37" rx="0.23" ry="0.23"/>
+  </g>
+  <g id="layer-6" inkscape:groupmode="layer" inkscape:label="06 · Live text" aria-label="06 · Live text">
+    <title>06 · Live text</title>
+    <text id="object-58" aria-label="Title" fill="#FFF1CA" x="35" y="60.2" font-family="sans-serif" font-size="4.8" text-anchor="middle" xml:space="preserve"><tspan x="35" y="60.2">归  帆</tspan></text>
+    <text id="object-59" aria-label="Subtitle" fill="#E7B467" x="35" y="63.55" font-family="sans-serif" font-size="1.72" text-anchor="middle" xml:space="preserve"><tspan x="35" y="63.55">H O M E W A R D</tspan></text>
+  </g>
+</svg>
